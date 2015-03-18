@@ -1,6 +1,6 @@
 # Welcome to the K3PO Wiki!
 
-K3PO is a network driver and language agnostic testing framework.  It is designed to be able to create arbitrary network traffic and behavior, and to certify whether a network endpoint behaves correctly when subject to that behavior.  
+K3PO is a network driver and language agnostic testing tool.  It is designed to be able to create arbitrary network traffic and behavior, and to certify whether a network endpoint behaves correctly when subject to that behavior.  
 
 The network behavior that the K3PO network driver creates is specified in a K3PO scripting language.  This language is described [here](Scripting Language).  
 
