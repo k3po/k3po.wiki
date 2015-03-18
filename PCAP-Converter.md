@@ -3,8 +3,8 @@ The K3PO PCAP Converter provides a convenient way to convert PCAP into K3PO scri
 The converter is located [here](https://github.com/k3po/k3po/tree/develop/k3po.pcap.converter) and you will need to build it prior to using it.
 
 
-### Steps to convert a PCAP into a K3PO script 
-#### 1) Obtain a PCAP (There are many ways to do this)
+#### Steps to convert a PCAP into a K3PO script 
+##### 1) Obtain a PCAP (There are many ways to do this)
 
 From Linux/Mac/Windows use wireshark
 
@@ -14,7 +14,7 @@ From Linux/Mac machine use tcpdump
 
 `tcpdump -i <interface> -s 0 -w <some-file>`
 
-#### 2) Generate a pdml (Packet Details Markup Language) file from the pcap
+##### 2) Generate a pdml (Packet Details Markup Language) file from the pcap
 run  `tshark -T pdml -r <infile> -V | tee <outputfile.pdml> `
 tshark comes as a utility installed via wireshark
 
@@ -28,7 +28,7 @@ tshark -T pdml -r inputfile.cap -V -d tcp.port==8000,http | tee outputfile.pdml
 ```
 -d tcp.port==8000,http   tells tshark to interpret tcp.port 8000 traffic as if it was http
 
-#### 3) Generate the K3po Script from the pdml and pcap.
+##### 3) Generate the K3po Script from the pdml and pcap.
 
 First build the project (mvn clean verify).  Then run
 
