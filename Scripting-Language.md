@@ -1,6 +1,4 @@
 ## Language Goals
-
-Like almost any other programming language, one of the design goals of K3PO is simplicity.  Unlike most other programming languages, however, K3PO is not a full-fledged programming language.  It does not support loops, conditionals, or other constructs that a general programming language requires.  K3PO can be considered a Domain Specific Language (DSL) instead, a “mini-language”.
  
 In a K3PO script, you define the exact sequence of events that a network connection goes through in its lifetime.  If this exact sequence of events does not happen, the script is considered to have “failed”.  A K3PO script thus defines a “behavior”.  Testing, then, is comprised of defining the expected behaviors, and then running the script against your code to see if those expectations are met.
 
@@ -8,7 +6,7 @@ TL:DR; Sample scripts can be found [here](Sample K3PO Scripts)
 
 ## K3PO protocols
 
-K3PO scripts can be authored using different protocols. At the time of this writing there are only 2 protocols, HTTP and TCP.  TCP is the lowest level and therefore offers the script author the most precise control.  When authoring scripts in HTTP it is generally assumed you are testing applications or protocols on top of as assumably stable HTTP stack.  Therefore, HTTP is generally assumed to be correct and is provided as a convenience to the script author so he or she does not need to worry about trivial things such as the order of headers.  This guide will start by introducing the K3PO language using the TCP semantics.  HTTP semantics are generally an extension of the TCP semantics and are described in [HTTP Scripting Language](Scripting with HTTP).
+K3PO scripts can be authored using different protocols. At the time of this writing there are only 2 protocols, HTTP and TCP.  TCP is the lowest level and therefore offers the script author the most precise and definitive control.  When authoring scripts in HTTP it is generally assumed you are testing applications or protocols on top of an assumably stable HTTP stack.  Therefore, HTTP semantics are generally assumed to be correct and the HTTP K3PO keywords are more provided as a convenience to the script author.  For example, when using HTTP you do not need to worry about trivial things such as the order of headers.  This guide will start by introducing the K3PO language using the TCP semantics.  HTTP semantics are in general an extension of the TCP semantics and are described in [HTTP Scripting Language](Scripting with HTTP).
 
 ## Structure of a K3PO Script
 
