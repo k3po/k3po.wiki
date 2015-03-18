@@ -2,6 +2,7 @@ The K3PO PCAP Converter provides a convenient way to convert PCAP into K3PO scri
 
 The converter is located [here](https://github.com/k3po/k3po/tree/develop/k3po.pcap.converter) and you will need to build it prior to using it.
 
+The Converter currently only exports K3PO TCP based scripts
 
 #### Steps to convert a PCAP into a K3PO script 
 ##### 1) Obtain a PCAP (There are many ways to do this)
