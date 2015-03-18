@@ -1,0 +1,1 @@
+The Control Protocol is used to control the K3PO driver.  Any programming language can use the control protocol to include K3PO in their favorite testing framework.   The Control Protocol is specified [here](https://github.com/k3po/k3po/tree/develop/specification/k3po.control)
