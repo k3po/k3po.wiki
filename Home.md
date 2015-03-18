@@ -6,4 +6,4 @@ The network behavior that the K3PO network driver creates is specified in a K3PO
 
 The K3PO network driver can be directed to start emulating behavior defined in scripts via a [control protocol](Control Protocol).  Test frameworks in various programming languages can then utilize the control protocol to leverage K3PO for their own testing needs.
 
-K3PO also consists of a collection of [specifications](Specifications) that validate correctness for a variety of public protocols, such as HTTP(RFC 7230-7237), WebSocket (RFC-6455), etc.
+K3PO also consists of a collection of [specifications](Specifications) that validate correctness for a variety of public protocols, such as HTTP ([RFC 7230-7237](https://tools.ietf.org/html/rfc7230)), WebSocket ([RFC-6455](https://tools.ietf.org/html/rfc6455)), etc.
