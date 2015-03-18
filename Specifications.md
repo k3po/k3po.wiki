@@ -1,0 +1,3 @@
+In many cases it is useful to write a protocol spec once, and then have many different clients or servers implement the protocol.  In these cases, it is better to write a K3PO specification.  A K3PO specification consists of a collection of scripts that define the behavior of a protocol.  A K3PO specification project packages these scripts so that any protocol implementation can use them for testing by including them on the classpath of the K3PO driver.
+
+Several specifications are located [here](https://github.com/k3po/k3po/tree/develop/specification)
