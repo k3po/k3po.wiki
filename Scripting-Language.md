@@ -119,6 +119,10 @@ Wait for the barrier named “<barrier>” to be notified before processing upst
 
 Wait for the barrier named “<barrier>” to be notified before processing downstream subsequent actions. Essentially block, downstream actions until the barrier has been notified. 
 
+`connect await <barrier>`
+
+Wait for the barrier named “<barrier>” to be notified before executing the subsequent connect command. Delay connecting until the barrier has been notified. 
+
 `read notify <barrier>`
 
 The read notify keyword is used to indicate that the named barrier has been reached; any channels currently at an await keyword for that named barrier will then be able to proceed. Semantically equivalent to `write notify`. For readability use `read notify` when notifying a barrier that a downstream event has occurred.
@@ -171,7 +175,7 @@ or to read “Hello, World!” would thus look like this in K3PO:
 
 Often we may not care what bytes are actually read. We just want to read N of them. So k3po provides the syntax:
 
-`read [0..{N}]`
+`read [0..N]`
 
  where N is a value that evaluates to an integer.
 
@@ -179,7 +183,7 @@ This may be a fixed constant (ie. 1, 10, 100, etc) or it may be the result of an
 
 Sometimes you will want to read in a number of bytes and then use them latter.  You can capture a number of bytes into a variable via the following:
 
-`read ([0..{N}]:capture}`
+`read ([0..N]:capture}`
 
 where "capture" is the name of the variable
 
