@@ -251,3 +251,33 @@ write [0x03 0xea]
 write option mask [0x00 0x00 0x00 0x00]
 
 ```
+## Connect await and transport option
+```
+accept http://localhost:8080/index.html
+accepted
+connected
+
+read method "GET"
+read header "Host" "localhost:8080"
+read notify GOT_REQUEST
+read closed
+
+write status "200" "OK"
+write header "Content-Type" "text/html"
+write "<html><body>Hello World!</body></html>"
+write close
+
+# Delay connect, direct logical port 8080 to physical 8081
+connect await GOT_REQUEST
+connect http://localhost:8080/index.html
+        option transport tcp://localhost:8081
+connected
+
+write method "GET"
+write header host
+write close
+
+read status "200" /.+/
+read "<html><body>Hello World!</body></html>"
+read closed
+```
