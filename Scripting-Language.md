@@ -113,15 +113,15 @@ read <message1> <message2> <message3>
 
 `read await <barrier>`
 
-Wait for the barrier named “<barrier>” to be notified before processing upstream events (normally read). Any upstream events that occur before the barrier has been notified will be queued and processed (in order) once the barrier is notified. 
+Wait for the barrier named “\<barrier>” to be notified before processing upstream events (normally read). Any upstream events that occur before the barrier has been notified will be queued and processed (in order) once the barrier is notified. 
 
 `write await <barrier>`
 
-Wait for the barrier named “<barrier>” to be notified before processing downstream subsequent actions. Essentially block, downstream actions until the barrier has been notified. 
+Wait for the barrier named “\<barrier>” to be notified before processing downstream subsequent actions. Essentially block, downstream actions until the barrier has been notified. 
 
 `connect await <barrier>`
 
-Wait for the barrier named “<barrier>” to be notified before executing the subsequent connect command. Delay connecting until the barrier has been notified. 
+Wait for the barrier named “\<barrier>” to be notified before executing a subsequent connect command. Delay connecting until the barrier has been notified. 
 
 `read notify <barrier>`
 
