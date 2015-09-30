@@ -20,10 +20,30 @@ public class Example {
 
     private final TestRule timeout = new DisableOnDebug(new Timeout(5, SECONDS));
 
+    @Rule
+    public chain = outerRule(k3po).around(timeout);
+
     @Test
     @Specification({ "script", "script2" })  // scripts can be loaded from jar or from local file system
     public void shouldFailWebSocketConnectionWhenServerSendPingFrameWithPayloadFragmented() throws Exception {
         k3po.start();  // All server channels in the scripts bind
+        k3po.finish(); // All client channels in the scripts connect
+    }
+}
+
+```
+Note that k3po.start() is done implicitly if not called explicitly.
+
+K3poRule also provides methods to await or notify barriers in the scripts. This can be useful for coordinating scripts with JMock expectations, or for introducing a delay in script execution, for example:
+```java
+
+    @Test
+    @Specification({ "script", "script2" })  // scripts can be loaded from jar or from local file system
+    public void shouldFailWebSocketConnectionWhenServerSendPingFrameWithPayloadFragmented() throws Exception {
+        k3po.start();  // All server channels in the scripts bind
+        k3po awaitBarrier("READY");
+        Thread.sleep(500);
+        k3po.notifyBarrier("TICK_ONE");
         k3po.finish(); // All client channels in the scripts connect
     }
 }
