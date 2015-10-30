@@ -147,6 +147,19 @@ Let’s assume that you want to write a message, and then read a message back.  
 ```
 This says to write the string “Hello, World!”, and when that string has been successfully (and completely) written out, to notify that the barrier named “WRITTEN” was reached.  The next statement says to wait for the barrier named “WRITTEN” to be reached, then read in the string “Hello, programmer”.
 
+For convenience, when a read or series of reads is followed by a write, an implicit barrier is added during script parsing. For example, the following script:
+```
+read "Request"
+write "Response"
+```
+is translated to:
+```
+read "Request"
+read notify ~read~write~1
+write await ~read~write~1
+write "Response"
+```
+
 ### Messages
 
 Messages are a central part of the K3PO language.  The term “message” was deliberately chosen, as it can mean many things, depending on the protocol and the transport used.  HTTP requests and responses, TLS records, WebSocket frames and messages, etc are all examples of protocol/transport-specific messages.  In the K3PO language, a message refers to any sequence of bytes that can be read in or written out to the network.  Nice and vague, right?
