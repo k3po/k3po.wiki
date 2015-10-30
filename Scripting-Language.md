@@ -147,16 +147,10 @@ Let’s assume that you want to write a message, and then read a message back.  
 ```
 This says to write the string “Hello, World!”, and when that string has been successfully (and completely) written out, to notify that the barrier named “WRITTEN” was reached.  The next statement says to wait for the barrier named “WRITTEN” to be reached, then read in the string “Hello, programmer”.
 
-For convenience, when a read or series of reads is followed by a write, an implicit barrier is added during script parsing. For example, the following script:
+Note that for convenience, when a read or series of reads is followed by a write, the write will not be done until all the preceding reads have completed. So it is not necessary to add barriers to a script like the following:
 ```
-read "Request"
-write "Response"
-```
-is translated to:
-```
-read "Request"
-read notify ~read~write~1
-write await ~read~write~1
+read "Request line 1"
+read "Request line 2"
 write "Response"
 ```
 
