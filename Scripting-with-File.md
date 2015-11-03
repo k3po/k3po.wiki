@@ -17,7 +17,7 @@ connect file:///tmp/foo.dat
 connected
 ```
 
-The file uri can be opaque or absolute. If the file uri is relative, it is resolved against the current directory and then the resolved uri is used to open the file. If the file uri is absolute, it is used to open the file.
+The file uri can be relative or absolute. If the file uri is relative, it is resolved against the current directory and then the resolved uri is used to open the file. If the file uri is absolute, it is used to open the file.
 
 ## Sample script
 
