@@ -1,4 +1,4 @@
-Before reading this you may want to become familiar with the [generic K3PO scripting language](Scripting% Language)
+Before reading this you may want to become familiar with the [generic K3PO scripting language](Scripting-Language)
 
 File transport provides a way to read and write file contents by memory-mapping the file.
 
