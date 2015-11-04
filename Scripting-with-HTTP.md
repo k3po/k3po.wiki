@@ -1,4 +1,4 @@
-Before reading this you may want to become familiar with the [generic K3PO scripting language](Scripting% Language)
+Before reading this you may want to become familiar with the [generic K3PO scripting language](Scripting-Language)
 
 Also, feel free to skip to the [script examples](Sample K3PO Scripts)
 ## Accepts and Connects
