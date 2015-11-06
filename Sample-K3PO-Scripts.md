@@ -268,7 +268,7 @@ write header content-length
 write "<html><body>Hello World!</body></html>"
 write close
 
-# Delay connect, direct logical port 8080 to physical 8081
+# connect logical port 8080 to physical 8081
 connect http://localhost:8080/index.html
         option transport tcp://localhost:8081
 connected
