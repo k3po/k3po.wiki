@@ -251,24 +251,24 @@ write [0x03 0xea]
 write option mask [0x00 0x00 0x00 0x00]
 
 ```
-## Connect await and transport option
+## connect and accept transport option
 ```
 accept http://localhost:8080/index.html
+       option transport tcp://localhost:8081
 accepted
 connected
 
 read method "GET"
 read header "Host" "localhost:8080"
-read notify GOT_REQUEST
 read closed
 
 write status "200" "OK"
 write header "Content-Type" "text/html"
+write header content-length
 write "<html><body>Hello World!</body></html>"
 write close
 
 # Delay connect, direct logical port 8080 to physical 8081
-connect await GOT_REQUEST
 connect http://localhost:8080/index.html
         option transport tcp://localhost:8081
 connected
@@ -278,6 +278,44 @@ write header host
 write close
 
 read status "200" /.+/
+read header  "Content-Type" "text/html"
+read header "Content-Length" /.+/
 read "<html><body>Hello World!</body></html>"
 read closed
+```
+## connect await
+This is particularly useful for ordering HTTP requests, since otherwise there is no guarantee in which order they will be executed.
+```
+connect http://localhost:8000/resource
+connected
+
+write method "GET"
+write header "Authorization" ${invalidAuthHeader}
+write flush
+
+read status "401" "Unauthorized"
+read header "WWW-Authenticate" /Basic realm=.+/
+read notify FIRST_DONE
+
+connect await FIRST_DONE
+connect http://localhost:8000/resource
+connected
+
+write method "GET"
+write version "HTTP/1.1"
+write flush
+
+read status "407" "Proxy Authentication Required"
+read header "Proxy-Authentication" /Basic realm=.+/
+read notify SECOND_DONE
+
+connect await SECOND_DONE
+connect http://localhost:8000/resource
+connected
+
+write method "GET"
+write header "Proxy-Authorization" ${authHeader}
+write flush
+
+read status "200" "OK"
 ```
