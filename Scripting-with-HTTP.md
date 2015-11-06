@@ -43,6 +43,34 @@ closed
 
 ## Reference
 
+### Transport
+
+Both connect and accept support a transport option to connect or accept on a physical host or port different from the logical one contained in the HTTP request:
+```
+accept http://localhost:8080/index.html
+       option transport tcp://localhost:8081
+```
+```
+connect http://localhost:8080/index.html
+        option transport tcp://localhost:8081
+```
+
+### Request Ordering
+
+You must use barriers plus "connect await" to guarantee the ordering of HTTP requests, otherwise they may be executed in any order:
+
+```
+connect http://localhost:8000/resource
+connected
+
+write ...
+read ...
+read notify FIRST_DONE
+
+connect await FIRST_DONE
+connect http://localhost:8000/resource
+connected
+```
 ### Headers
 
 The existence and value of a http header can be validated as follows:
