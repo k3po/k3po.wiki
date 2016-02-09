@@ -271,3 +271,7 @@ Properties are the equivalent to variable definitions.  They typically occur at 
 `property variable <value>`
 
 where value can be a text literal, function, or specific bytes.
+
+### abort and aborted
+
+The keyword `aborted` is used to indicate that the transport layer underneath you ended unexpectedly.  The keyword `abort` is used to terminate the transport layer underneath you.  Currently this has no implementation for any thing other then http, where it can kill the tcp connection (i.e. in the middle of a request/response or websocket session.
