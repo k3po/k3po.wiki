@@ -111,13 +111,15 @@ read <message1> <message2> <message3>
 
 ###  Barriers
 
+Barriers can be used to control and verify correct sequencing of events and actions. You can notify when an event has occurred (data has been read or written, or a server channel has been bound), and delay actions (connect or write) until a barrier has been notified.  
+
 `read await <barrier>`
 
-Wait for the barrier named “\<barrier>” to be notified before processing upstream events (normally read). Any upstream events that occur before the barrier has been notified will be queued and processed (in order) once the barrier is notified. 
+Require that the barrier named “\<barrier>” have been notified before the next input event in the script occurs (normally read). If that event occurs before the barrier has been notified this will result in a script failure. 
 
 `write await <barrier>`
 
-Wait for the barrier named “\<barrier>” to be notified before processing downstream subsequent actions. Essentially block, downstream actions until the barrier has been notified. 
+Wait for the barrier named “\<barrier>” to be notified before processing subsequent output actions. Essentially, block output actions until the barrier has been notified. 
 
 `connect await <barrier>`
 
@@ -125,11 +127,15 @@ Wait for the barrier named “\<barrier>” to be notified before executing a su
 
 `read notify <barrier>`
 
-The read notify keyword is used to indicate that the named barrier has been reached; any channels currently at an await keyword for that named barrier will then be able to proceed. Semantically equivalent to `write notify`. For readability use `read notify` when notifying a barrier that a downstream event has occurred.
+The read notify keyword is used to indicate that the named barrier has been reached; any channels currently at an await keyword for that named barrier will then be able to proceed. Semantically equivalent to `write notify`. For readability use `read notify` when notifying a barrier that an input event has occurred.
 
 `write notify <barrier>`
 
-The write notify keyword is used to indicate that the named barrier has been reached; any channels currently at an await keyword for that named barrier will then be able to proceed. Semantically equivalent to ‘read notify’. For readability use “write notify” when notifying a barrier that a downstream event has occurred.
+The write notify keyword is used to indicate that the named barrier has been reached; any channels currently at an await keyword for that named barrier will then be able to proceed. Semantically equivalent to ‘read notify’. For readability use “write notify” when notifying a barrier that an output event has occurred.
+
+`accept <URI> notify <barrier>'
+
+Notify when the URI has been bound. Often used in conjunction with `connect <URI> await <barrier`.
 
 A barrier is a named point of execution in the K3PO script.  They are often used to coordinate interactions across multiple channels, as when working with a protocol which uses multiple connections (SIP or FTP come to mind).  However, they can be useful in a single-connection test as well.
 
