@@ -1,6 +1,6 @@
 ## Language Goals
  
-In a K3PO script, you define the exact sequence of events that a network connection goes through in its lifetime.  If this exact sequence of events does not happen, the script is considered to have “failed”.  A K3PO script thus defines a “behavior”.  Testing, then, is comprised of defining the expected behaviors, and then running the script against your code to see if those expectations are met.
+In a K3PO script, you define the exact sequence of events that a network connection goes through in its lifetime.  If this exact sequence of events does not happen, the script is considered to have “failed”.  A K3PO script thus defines a “behavior”.  Testing, then, comprises defining the expected behaviors, and then running the script against your code to see if those expectations are met.
 
 TL:DR; Sample scripts can be found [here](Sample K3PO Scripts)
 
@@ -10,7 +10,7 @@ K3PO scripts can be authored using different protocols. At the time of this writ
 
 ## Structure of a K3PO Script
 
-A K3PO script is considered a “session”.  Within a script, you will define a set of expectations for one or more network connections.  Each of these network connections (and their associated expectations) is considered a “channel”.  A session might be comprised of a single short-lived channel, or several interacting channels.
+A K3PO script is considered a “session”.  Within a script, you will define a set of expectations for one or more network connections.  Each of these network connections (and their associated expectations) is considered a “channel”.  A session might comprise a single short-lived channel, or several interacting channels.
 
 Every channel has roughly the same lifecycle:
 
@@ -52,7 +52,7 @@ This can be used for multi-line comments as well, e.g.:
 ```
 The next line, `connect tcp://localhost:9876` starts the channel, describing what kind of channel it will be (client channels use connect, server channels use accept), and the URI to use.  The URI in this example indicates that a plain TCP connection will be used, connecting to localhost, port 9876.
 
-Next we see a line comprised of just one word: connected.  What does this mean, exactly?  The K3PO language has two main kinds of keywords: states and actions.  If you think of the channel as a state machine, a K3PO script describes the states that the channel moves through, and the actions which occur when transitioning to the next state.  The K3PO state keywords are modeled using the past tense: a client connected, a channel was closed, a message was read, etc.  Contrast this with K3PO actions, which are modeled using present tense verbs: you write a message, you close a channel.  The connected line thus is the starting state of the channel, and we are ready to progress to the next state via some action.
+Next we see a line comprising just one word: connected.  What does this mean, exactly?  The K3PO language has two main kinds of keywords: states and actions.  If you think of the channel as a state machine, a K3PO script describes the states that the channel moves through, and the actions which occur when transitioning to the next state.  The K3PO state keywords are modeled using the past tense: a client connected, a channel was closed, a message was read, etc.  Contrast this with K3PO actions, which are modeled using present tense verbs: you write a message, you close a channel.  The connected line thus is the starting state of the channel, and we are ready to progress to the next state via some action.
 
 In our example script, that action that we perform, after reaching the connected state, is: close.  The scripted behavior in this example has us creating a TCP connection successfully, then immediately closing that connection.  Not very useful (except for demonstrating some of the K3PO language).
 
@@ -170,7 +170,7 @@ or to read the text string “Hello, World!” would thus look like this in K3PO
 
 #### Read/Write Literal Bytes
 
-Now depending on the protocol you are testing, and on the type of message you want to send for that protocol, you will find that text strings aren’t enough.  What if you absolutely must specify the raw bytes to send, e.g. to send compiled code over the network?  For cases like this, you would use a hex string.  A hex string is comprised of the hex digits, one hex digit per byte, that you want to send; the entire sequence of bytes is enclosed with square brackets ([]).  So to send “Hello, World!” as a hex string, you would do this in K3PO:
+Now depending on the protocol you are testing, and on the type of message you want to send for that protocol, you will find that text strings aren’t enough.  What if you absolutely must specify the raw bytes to send, e.g. to send compiled code over the network?  For cases like this, you would use a hex string.  A hex string consists of the hex digits, one hex digit per byte, that you want to send; the entire sequence of bytes is enclosed with square brackets ([]).  So to send “Hello, World!” as a hex string, you would do this in K3PO:
 
 `write [0x48 0x65 0x6c 0x6c 0x6f 0x2c 0x20 0x57 0x6f 0x72 0x6c 0x64 0x21 0xa]`
 
