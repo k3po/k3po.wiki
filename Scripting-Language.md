@@ -66,13 +66,13 @@ Without further ado, then, we present the boring, dry reference material for the
 
 ### Channel Initialization
 
-`accept <URI> [as <name>]`
+`accept <URI> [as <name>] [notify <barrier>]`
 
-The accept keyword indicates that the channel will be a server channel with the optional name <name>.  The URI indicates the address and port on which the server will listen; the URI scheme will additionally signal any transport-level abstractions to apply to the channel IO.
+The accept keyword indicates that the channel will be a server channel with the optional name <name>.  The URI indicates the address and port on which the server will listen; the URI scheme will additionally signal any transport-level abstractions to apply to the channel IO. Optionally notifies the given barrier when the operation (bind) is complete.
 
-`connect <URI>`
+`connect <URI> [await <barrier>]`
 
-The connect keyword indicates that the channel will be a client channel.  The URI indicates the address and port to which the client will connect; the URI scheme will additionally signal any transport-level abstractions to apply to the channel IO.
+The connect keyword indicates that the channel will be a client channel.  The URI indicates the address and port to which the client will connect; the URI scheme will additionally signal any transport-level abstractions to apply to the channel IO. Optionally delay connecting until the given barrier has been notified (see [Barriers](#barriers)).
 
 ### States
 
@@ -133,7 +133,7 @@ The read notify keyword is used to indicate that the named barrier has been reac
 
 The write notify keyword is used to indicate that the named barrier has been reached; any channels currently at an await keyword for that named barrier will then be able to proceed. Semantically equivalent to ‘read notify’. For readability use “write notify” when notifying a barrier that an output event has occurred.
 
-`accept <URI> notify <barrier>'
+`accept <URI> notify <barrier>`
 
 Notify when the URI has been bound. Often used in conjunction with `connect <URI> await <barrier`.
 
