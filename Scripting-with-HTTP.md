@@ -77,7 +77,7 @@ The existence and value of a http header can be validated as follows:
 
 `read header “Literal Text” <message>`
 
-where message is any standard text based message type (regex, literal text, etc).
+where message is any standard text based message type (regex, literal text, etc). When a regex is used, it should not include the comma (',') character, since k3po currently assumes all header values can be in the form of a comma-separated list.
 
 writing a header is simply
 
@@ -110,7 +110,7 @@ color: red
 nor
 `color: blue, red`
 
-because ordering of HTTP headers changes the meaning
+because ordering of HTTP headers changes the meaning.
 
 ### content-length header
 
