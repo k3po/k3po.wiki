@@ -25,13 +25,11 @@ Here is a sample configuration for the k3po-maven-plugin
 ```
 
 If you are running tests in an IDE, you can start the driver from the command line by running
-`mvn k3po:start -Dmaven.k3po.daemon=false`
+```
+mvn k3po:start -Dmaven.k3po.daemon=false
+```
 
-You can run k3po directly in eclipse via the debug configuration.  When doing so eclipse will automatically resolve project and test dependencies as they change.  Below is a screen shot of the recommended eclipse settings.
-
-![k3po settings in eclipse run/debug configurations]
-
-Create a new configuration of type Maven Build:
+Alternatively you can run k3po directly in Eclipse via a run/debug configuration.  When doing so Eclipse will automatically resolve project and test dependencies as they change. Create a new configuration of type Maven Build:
 - Base Directory: ${workspace_loc:/specification/ws}
 - Goals: k3po.start
 - Resolve Workspace Artifacts: checked
