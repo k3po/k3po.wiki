@@ -29,9 +29,17 @@ If you are running tests in an IDE, you can start the driver from the command li
 
 You can run k3po directly in eclipse via the debug configuration.  When doing so eclipse will automatically resolve project and test dependencies as they change.  Below is a screen shot of the recommended eclipse settings.
 
-![k3po settings in eclipse debugger](https://raw.githubusercontent.com/wiki/k3po/k3po.java/images/k3po.eclipse.debugger.png)
+![k3po settings in eclipse run/debug configurations]
 
-note: for the example the project was specification.ws.
+Create a new configuration of type Maven Build:
+- Base Directory: ${workspace_loc:/specification/ws}
+- Goals: k3po.start
+- Resolve Workspace Artifacts: checked
+- Add parameter: 
+  - Parameter Name: maven.k3po.daemon
+  - Parameter Value: false
+
+note: for the above example the project was specification.ws.
 
 Once setup as a debug configuration, it is recommended that you "run it"
 
