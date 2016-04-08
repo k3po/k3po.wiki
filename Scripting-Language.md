@@ -250,7 +250,11 @@ Read four bytes and match it against the value 0x00000002
 Read eight bytes and match it against the value 0x00000000
 00000002
  
-Reading and writing values is a great start but we also need to be able to read and write values stored from previous reads. So we introduce the idea of capturing the results of our read directives to temporary variables. Variables have scope of only the current channel and can only be assigned to once. Each form of a read declarative which allows for a variation in the value of the bytes read has a form which you can store/assign/capture the results into a temporary variable. Read’s of fixed literals do not provide the capability of capturing to a variable since the value is fixed and thus constant and does not change. Variables do have a type. In most cases the type of the variable is an array of bytes (byte[]). The exception to this is read declaratives that include a type qualifier (byte, short, int, long). Those variables will have type corresponding to the type used in the statement.
+Reading and writing values is a great start but we also need to be able to read and write values stored from previous reads. So we introduce the idea of capturing the results of our read directives to temporary variables. Variables have scope of only the current channel and can only be assigned to once. Each form of a read declarative which allows for a variation in the value of the bytes read has a form which you can store/assign/capture the results into a temporary variable. Read’s of fixed literals do not provide the capability of capturing to a variable since the value is fixed and thus constant and does not change. Variables do have a type. In most cases the type of the variable is an array of bytes (byte[]). The exception to this is read declaratives that include a type qualifier (byte, short, int, long). Those variables will have type corresponding to the type used in the statement, for example:
+
+`read (byte:subscription)'
+
+Reads one byte into a variable called "subscription".
 
 #### Variables
 
