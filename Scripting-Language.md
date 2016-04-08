@@ -215,7 +215,7 @@ In general [Java Regex](http://docs.oracle.com/javase/7/docs/api/java/util/regex
 
 In some cases you may want to capture a regex and reuse the value latter.  To do this use a named group regex:
 
-`read /?<capture>[abc]+/ `
+`read /(?<capture>[abc]+)/ `
 
 "capture" will then be available as a variable for future use 
 
