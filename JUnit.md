@@ -26,7 +26,7 @@ public class Example {
 
     @Test
     @Specification({ "script", "script2" })  // scripts can be loaded from jar or from local file system
-    @ScriptProperty("location 'tcp://localhost:8005'")
+    @ScriptProperty("location 'tcp://localhost:8005', connect 'tcp://localhost:8004")
     public void shouldFailWebSocketConnectionWhenServerSendPingFrameWithPayloadFragmented() throws Exception {
         k3po.start();  // All server channels in the scripts bind
         k3po.finish(); // All client channels in the scripts connect
