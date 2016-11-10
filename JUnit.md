@@ -40,7 +40,7 @@ public class Example {
 
 - Prior to the execution of each test method, K3poRule transmits scripts specified in the Specification annotation to the K3PO driver which then does a bind for each accept and then waits before executing the scripts any further.
 - k3po.start() tells the k3po driver to continue execute the scripts, starting with the connects. k3po.start() is done implicitly when k3po.finish() is called if not called explicitly. 
-- k3po.finish() must be called in each test method. It waits for the scripts to finish executing. However it does NOT disconnect any network connections remaining open after executing the script. 
+- k3po.finish() must be called in each test method. It waits for the scripts to finish executing. However it does NOT disconnect any network connections remaining open after executing the script. And any further events (such as data beinf received) which occur after the end of the scripts will not result in any errors. So script only need to specify as many events (especially reading of data) that need to be specifically verified.
 - After the execution of the test method, cleanup is done including disconnecting any remaining open connections made by the scripts and unbinding the accepts.
 - The test is failed if the driver observes events different from those specified in the scripts. If any events in the scripts do not occur, the k3po.finish() method will hang, so use of a Timeout as shown in the example above is strongly recommended. In that case, the test will fail with a timeout. In both cases (timeout or unexpected events) the reported exception will include script differences between expected and actual (observed) scripts.
 
