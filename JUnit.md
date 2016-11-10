@@ -1,3 +1,5 @@
+### Example use of K3poRule
+
 Here is an example of how to use the JUnit K3PO framework.  Prior to running the tests the K3PO driver must be running.  (See [k3po-maven-plugin](k3po-maven-plugin))
 
 The javadoc is located [here](http://k3po.io/junit.javadoc/)
@@ -34,11 +36,23 @@ public class Example {
 }
 
 ```
-Note that k3po.start() is done implicitly if not called explicitly.
+### K3poRule lifecycle
+
+- Prior to the execution of each test method, K3poRule transmits scripts specified in the Specification annotation to the K3PO driver which then does a bind for each accept and then waits before executing the scripts any further.
+- k3po.start() tells the k3po driver to continue execute the scripts, starting with the connects. k3po.start() is done implicitly when k3po.finish() is called if not called explicitly. 
+- k3po.finish() must be called in each test method. It waits for the scripts to finish executing. However it does NOT disconnect any network connections remaining open after executing the script. 
+- After the execution of the test method, cleanup is done including disconnecting any remaining open connections made by the scripts and unbinding the accepts.
+- The test is failed if the driver observes events different from those specified in the scripts. If any events in the scripts do not occur, the k3po.finish() method will hang, so use of a Timeout as shown in the example above is strongly recommended. In that case, the test will fail with a timeout. In both cases (timeout or unexpected events) the reported exception will include script differences between expected and actual (observed) scripts.
+
+
+### Annotations
+
 The ScriptProperty annotation is used to set the values of properties used in the scripts. The input parameter is type String[] so to set multiple properties use syntax like
 ```
     @ScriptProperty({"property1 'value1'", "property2 'value2'"})
 ```
+
+### Barriers
 
 K3poRule also provides methods to await or notify barriers in the scripts. This can be useful for coordinating scripts with JMock expectations, or for introducing a delay in script execution, for example:
 ```java
