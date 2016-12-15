@@ -31,7 +31,7 @@ mvn k3po:start -Dmaven.k3po.daemon=false
 
 Alternatively you can run k3po directly in Eclipse via a run/debug configuration.  When doing so Eclipse will automatically resolve project and test dependencies as they change. Create a new configuration of type Maven Build:
 - Base Directory: ${workspace_loc:/specification/ws}
-- Goals: k3po.start
+- Goals: k3po:start
 - Resolve Workspace Artifacts: checked
 - Add parameter: 
   - Parameter Name: maven.k3po.daemon
