@@ -51,6 +51,10 @@ The ScriptProperty annotation is used to set the values of properties used in th
 ```
     @ScriptProperty({"property1 'value1'", "property2 'value2'"})
 ```
+It is also possible to set hexadecimal property values, for example:
+```
+@ScriptProperty("secondStreamReplyFrameType [0x40 0x00 0x00 0x01]")
+```
 
 ### Barriers
 
