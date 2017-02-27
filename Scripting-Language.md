@@ -209,7 +209,16 @@ In order to truly test for protocol regressions, we want to test for more than j
 
 The above read expression will bytes up until a newline character is seen or it obtains a match. Once the newline character is seen it will attempt to match the received bytes against the regular expression and fail if it does not match.
 
+Note that this implies that when matching a line, you should include the newline character inside the regular expression to avoid test failures due to packet fragmentation (see [issue #200](https://github.com/k3po/k3po/issues/200)). For example, use:
+
+`read /.*\n/`
+
+instead of 
+
+`read /.*/ "\n"`
+
 In general [Java Regex](http://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html) are supported.
+
 
 #### Capturing variables with a regular expression
 
