@@ -1,11 +1,17 @@
 Before reading this you may want to become familiar with the [generic K3PO scripting language](Scripting-Language)
 
 Also, feel free to skip to the [script examples](Sample K3PO Scripts)
+
+## Changes
+This document reflects syntax supported by the latest k3po release. Important differences compared to prior versions are as follows:
+- prior to k3po release 3.0.0-alpha-66 accept and connect URIs were not quoted
+- prior to k3po release 3.0.0-alpha-66 transport, read and write options did not have the `http:` prefix (for example, the syntax for `read http:method “get”` was `read method “get”`
+
 ## Accepts and Connects
 
 To script in http simply change the scheme on the `accept` and `connect`
 ```
-accept http://somehost:8000/path
+accept "http://somehost:8000/path"
 accepted
 connected
 ```
@@ -13,7 +19,7 @@ connected
 or
 
 ```
-connect http://somehost:8000/path
+connect "http://somehost:8000/path"
 connected
 ```
 
@@ -22,14 +28,14 @@ connected
 Its easier to dive right in so here is a sample script that switches to websocket
 
 ```
-accept http://somehost:8000/path
+accept "http://somehost:8000/path"
 accepted
 
 # processing the request
-read method “get”
-read parameter “.kl” “y”
-read header “Upgrade” “websocket”
-read header “X-Must-Be-Absent” missing
+read http:method “get”
+read http:parameter “.kl” “y”
+read http:header “Upgrade” “websocket”
+read http:header “X-Must-Be-Absent” missing
 
 # processing the response
 write status “101” “Switching Protocols”
@@ -47,12 +53,12 @@ closed
 
 Both connect and accept support a transport option to connect or accept on a physical host or port different from the logical one contained in the HTTP request:
 ```
-accept http://localhost:8080/index.html
-       option transport tcp://localhost:8081
+accept "http://localhost:8080/index.html"
+       option http:transport "tcp://localhost:8081"
 ```
 ```
-connect http://localhost:8080/index.html
-        option transport tcp://localhost:8081
+connect "http://localhost:8080/index.html"
+        option http:transport "tcp://localhost:8081"
 ```
 
 ### Request Ordering
@@ -60,7 +66,7 @@ connect http://localhost:8080/index.html
 You must use barriers plus "connect await" to guarantee the ordering of HTTP requests, otherwise they may be executed in any order:
 
 ```
-connect http://localhost:8000/resource
+connect "http://localhost:8000/resource"
 connected
 
 write ...
@@ -68,24 +74,24 @@ read ...
 read notify FIRST_DONE
 
 connect await FIRST_DONE
-connect http://localhost:8000/resource
+connect "http://localhost:8000/resource"
 connected
 ```
 ### Headers
 
 The existence and value of a http header can be validated as follows:
 
-`read header “Literal Text” <message>`
+`read http:header “Literal Text” <message>`
 
 where message is any standard text based message type (regex, literal text, etc). When a regex is used, it should not include the comma (',') character, since k3po currently assumes all header values can be in the form of a comma-separated list.
 
 writing a header is simply
 
-`write header "Literal Text" <message>`
+`write http:header "Literal Text" <message>`
 
 Read headers may have more than one read per header name but may match multiple values.  For example
 
-`read header “Color” “red” “blue” `
+`read http:header “Color” “red” “blue” `
 
 will match http headers formatted as 
 `color: red, blue`
@@ -116,25 +122,25 @@ because ordering of HTTP headers changes the meaning.
 
 In most cases you will not want to manually calculate the size of the content length.  Therefore, content-length is a special header.  Adding it will automatically calculate the content length of the request.  No value is required, for example:
 
-`write header content-length`
+`write http:header content-length`
 
 ### Methods 
 
 Methods take one message
 
-`read method <message>`
+`read http:method <message>`
 
-`write method <message>`
+`write http:method <message>`
 
 
 ### Parameters
 Read parameters are like headers
 
-`read parameter “.kl” “y”`
+`read http:parameter “.kl” “y”`
 
 write parameters can be added to the url on the connect
 
-`connect http://localhost:8000?param=value`
+`connect "http://localhost:8000?param=value`"
 
 ### Version
 
@@ -147,9 +153,8 @@ By default all versions are HTTP/1.1.  But it can be read or written like method
 
 ### Status
 
-
-`read status <message> <message>`
-`write status <message> <message>`
+`read http:status <message> <message>`
+`write http:status <message> <message>`
 
 ### Read and Write close
 
@@ -163,16 +168,16 @@ Data can be written after the request headers via `read` and `write` keywords.  
 
 Sometimes the channel must manipulate the data coming in and out.  For example, when using WebSocket the data must often be masked.  You can specify the read or write to apply and option to the read or writes as follows
 
-`read option <option-type> <message>`
+`read http:option <option-type> <message>`
 
-`write option <option-type> <message>`
+`write http:option <option-type> <message>`
 
 As of now, the only supported option-type is `mask`, which takes literal bytes and masks the output with it.  For example
 
 ```
-read option mask ${readMask}
+read http:option mask ${readMask}
 read [0..125]
-read option mask [0x00 0x00 0x00 0x00]
+read http:option mask [0x00 0x00 0x00 0x00]
 ```
 
 where read mask is a 4 byte value.
