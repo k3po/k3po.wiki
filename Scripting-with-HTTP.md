@@ -38,8 +38,8 @@ read http:header “Upgrade” “websocket”
 read http:header “X-Must-Be-Absent” missing
 
 # processing the response
-write status “101” “Switching Protocols”
-write header “Upgrade” “websocket”
+write http:status “101” “Switching Protocols”
+write http:header “Upgrade” “websocket”
 
 # implicitly tcp, only for when there is a 101
 read [0x82 ….
