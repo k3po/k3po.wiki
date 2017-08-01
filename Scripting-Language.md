@@ -293,6 +293,6 @@ where value can be a text literal, function, or specific bytes.
 
 ### read aborted and write abort
 
-The instruction `read aborted` (or just `aborted` prior to k3po version 3.0.0-alpha-77) is used to indicate that the transport layer underneath you ended unexpectedly. The instruction `write abort` (formerly just `abort`) is used to terminate the transport layer underneath you.  These instructions are currently only implemented for http, where "write abort` can be used to kill the tcp connection (e.g. in the middle of a request/response or websocket session).
+The instruction `read aborted` (or just `aborted` prior to k3po version 3.0.0-alpha-77) is used to indicate that the transport layer underneath you ended unexpectedly. The instruction `write abort` (formerly just `abort`) is used to terminate the transport layer underneath you.  These instructions are currently only implemented for http, where `write abort` can be used to kill the tcp connection (e.g. in the middle of a request/response or websocket session).
 
 The above instructions and in addition `read abort` and `write aborted` are defined in the grammar and can be implemented by k3po extensions (for example [K3PO Nukleus Extension](https://github.com/reaktivity/k3po-nukleus-ext.java/blob/develop/README.md))
