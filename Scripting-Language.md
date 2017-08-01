@@ -291,6 +291,6 @@ Properties are the equivalent to variable definitions.  They typically occur at 
 
 where value can be a text literal, function, or specific bytes.
 
-### abort and aborted
+### read aborted and write abort
 
-The keyword `aborted` is used to indicate that the transport layer underneath you ended unexpectedly.  The keyword `abort` is used to terminate the transport layer underneath you.  Currently this has no implementation for any thing other then http, where it can kill the tcp connection (i.e. in the middle of a request/response or websocket session.
+The instruction `read aborted` (or just `aborted` prior k3po version 3.0.0-alpha-77) is used to indicate that the transport layer underneath you ended unexpectedly.  the instruction `write abort` (formerly just `abort`) is used to terminate the transport layer underneath you.  Currently this has no implementation for anything other then http, where it can kill the tcp connection (e.g. in the middle of a request/response or websocket session).
