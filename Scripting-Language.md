@@ -258,6 +258,9 @@ Read four bytes and match it against the value 0x00000002
 
 Read eight bytes and match it against the value 0x0000000000000002
 
+NOTE: the above 8 statements (read byte, read byte 2, and similar) do not currently work,
+ see https://github.com/k3po/k3po/issues/453.
+
 Numeric values are read and written in network (big endian) byte order, except that as of k3po 3.0.0-alpha-81 the Agrona transport reads and writes them in native byte order (most commonly little endian).
 
 As of k3po 3.0.0-alpha-81 integer literals can be expressed in the form `0xhhhh` where `h` represents a hexadecimal digit (0 through 9, a through f, A through F) and long literals can be expressed in the form `0xhhhL` or `123L` (decimal). In addition, the underscore character '_' may be used as a separator for clarity, for example: `0x0001_00000000000cL`.
