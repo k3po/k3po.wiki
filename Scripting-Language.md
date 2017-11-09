@@ -230,7 +230,7 @@ In some cases you may want to capture a regex and reuse the value latter.  To do
 
 #### Reading numeric values
 
-In k3po releases 3.0.0-alpha-85 and later, one may use the keywords byte, short, int, and long to read 1, 2, 4, and 8 bytes respectively:
+In k3po releases 3.0.0-alpha-85 and later, you can use the keywords byte, short, int, and long to read 1, 2, 4, and 8 bytes respectively:
 
 `read byte`
 
@@ -240,28 +240,21 @@ In k3po releases 3.0.0-alpha-85 and later, one may use the keywords byte, short,
 
 `read long`
 
-In the same fashion you may ask it to read the specified number of bytes and match it against a signed value:
+In the same fashion you may ask it to read the specified number of bytes and match it against a signed value. As a shorthand, you can also use the suffix `L` or `s` to indicate long or short literals, and no suffice means int. You can use the same syntax with write as well.
 
-`read byte 2` Read a byte and match it against the value 0x02
+| Example | Meaning |
+| ------- | ------- |
+| `read byte 2` | Read a byte and match it against the value 0x02 |
+| `read short 2`| Read two bytes and match it against the value 0x0002 |
+| `read int 2`  | Read four bytes and match it against the value 0x00000002 |
+| `read long 2` | Read eight bytes and match it against the value 0x0000000000000002
+| `read 2s` | Equivalent to `read short 2` |
+| `read 2`  | Equivalent to `read int 2`  |
+| `read 2L` | Equivalent to `read long 2` |
+| `write 2s` | Write the value 2 as a 2 byte integer |
+| `write int -47`| Write the value -47 as a 4 byte integer |
 
-`read short 2` Read two bytes and match it against the value 0x0002
-
-`read int 2` Read four bytes and match it against the value 0x00000002
-  
-`read long 2` Read eight bytes and match it against the value 0x0000000000000002
-
-You can also use a suffix to indicate long and short literals, for example:
-
-`read 2s` Equivalent to `read short 2`
-
-`read 2L` Equivalent to `read long 2`
-
-You can use the same syntax with write, for example:
-
-`write 2s`
-`write int 47`
-
-Numeric values are read and written in network (big endian) byte order, except that as of k3po 3.0.0-alpha-81 the Agrona transport reads and writes them in native byte order (most commonly little endian).
+Numeric values are read and written in network (big endian) byte order, except that from k3po 3.0.0-alpha-81 the Agrona transport reads and writes them in native byte order (most commonly little endian).
 
 As of k3po 3.0.0-alpha-81 integer literals can be expressed in the form `0xhhhh` where `h` represents a hexadecimal digit (0 through 9, a through f, A through F) and long literals can be expressed in the form `0xhhhL` or `123L` (decimal). In addition, the underscore character '_' may be used as a separator for clarity, for example: `0x0001_00000000000cL`.
  
