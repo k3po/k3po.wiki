@@ -232,7 +232,7 @@ In some cases you may want to capture a regex and reuse the value latter.  To do
 
 In k3po releases 3.0.0-alpha-85 and later, you can use the keywords byte, short, int, and long to read 1, 2, 4, and 8 bytes respectively:
 
-`read byte`
+`read byte`  # Note: this currently does not work, see https://github.com/k3po/k3po/issues/185, write byte 0xnn is ok
 
 `read short`
 
