@@ -2,7 +2,7 @@
  
 In a K3PO script, you define the exact sequence of events that a network connection goes through in its lifetime.  If this exact sequence of events does not happen, the script is considered to have “failed”.  A K3PO script thus defines a “behavior”.  Testing, then, comprises defining the expected behaviors, and then running the script against your code to see if those expectations are met.
 
-TL:DR; Sample scripts can be found [here](../Sample-K3PO-Scripts)
+`TL:DR;` Sample scripts can be found [here](../Sample-K3PO-Scripts)
 
 ## K3PO protocols
 
