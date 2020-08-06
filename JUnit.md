@@ -24,7 +24,7 @@ public class Example {
     private final TestRule timeout = new DisableOnDebug(new Timeout(5, SECONDS));
 
     @Rule
-    public chain = outerRule(k3po).around(timeout);
+    public RuleChain chain = outerRule(k3po).around(timeout);
 
     @Test
     @Specification({ "script", "script2" })  // scripts can be loaded from jar or from local file system
